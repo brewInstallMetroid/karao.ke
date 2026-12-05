@@ -12,6 +12,23 @@ SESSION_KEY = "recently_played_songs"
 
 def hello(request):
     """Render the homepage with only the recently played section."""
+    return render(
+        request,
+        "hello/hello.html",
+        {"recent_songs": request.session.get(SESSION_KEY, [])},
+    )
+
+def song_queue(request):
+    """Show the karaoke queue page."""
+    return render(request, "queue.html")
+
+
+def get_youtube_video_id(url):
+    """Return a YouTube video ID from common YouTube URL formats."""
+    try:
+        parsed = urlparse((url or "").strip())
+    except (AttributeError, ValueError):
+        return None
     hlpr = HelperBL(request)
 
     if not hlpr.userIsMobile:
