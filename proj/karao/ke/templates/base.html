@@ -15,13 +15,16 @@
                 <a id="home-link" href="{% url 'home' %}">Home</a>
                 <a id="queue-link" href="{% url 'song_queue' %}">Queue</a>
                 <a id="recently-played-link" href="{% url 'home' %}#recent-heading">Recently Played</a>
-                <button id="speak-button" type="button">Speak</button>
-                <span id="voice-status" role="status"></span>
+                
+				<button id="speak-button" type="button">Speak</button>
+				
+				
             </nav>
+            
         </header>
 
         {% block content %}{% endblock %}
-
+	<span id="voice-status" role="status"></span>
         <footer class="footer"><p>© Group 7, 2026</p></footer>
     </div>
 
@@ -44,6 +47,7 @@
 
         if (!SpeechRecognition) {
             speakButton.disabled = true;
+            voiceStatus.style.cssText = 'background-color: #ffffff;';
             voiceStatus.textContent = "Voice navigation isn’t available in this browser.";
         } else {
             const recognition = new SpeechRecognition();
@@ -72,11 +76,13 @@
                     voiceStatus.textContent = "Opening the queue.";
                     queueLink.click();
                 } else {
+					voiceStatus.style.cssText = 'background-color: #ffffff;';
                     voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, “Show Queue”, or “Recently Played”.`;
                 }
             };
 
             recognition.onerror = (event) => {
+				voiceStatus.style.cssText = 'background-color: #ffffff;';
                 voiceStatus.textContent = `Couldn't recognize speech (${event.error}).`;
             };
 
