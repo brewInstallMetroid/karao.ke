@@ -10,6 +10,7 @@ from karao.ke.bl.HelperBL import HelperBL
 MAX_RECENT_SONGS = 8
 SESSION_KEY = "recently_played_songs"
 
+
 def hello(request):
     """Render the homepage with only the recently played section."""
     return render(
@@ -18,9 +19,56 @@ def hello(request):
         {"recent_songs": request.session.get(SESSION_KEY, [])},
     )
 
+
 def song_queue(request):
-    """Show the karaoke queue page."""
-    return render(request, "queue.html")
+    """Show the practice songs and load the selected karaoke video."""
+    practice_songs = {
+        "sweet-caroline": {
+            "title": "Sweet Caroline",
+            "artist": "Neil Diamond",
+            "youtube_url": "https://www.youtube.com/watch?v=LsOFR-oYB6w",
+        },
+        "country-roads": {
+            "title": "Take Me Home, Country Roads",
+            "artist": "John Denver",
+            "youtube_url": "https://www.youtube.com/watch?v=qoWPyvpQYzc",
+        },
+        "a-whole-new-world": {
+            "title": "A Whole New World (Duet)",
+            "artist": "Disney",
+            "youtube_url": "https://www.youtube.com/watch?v=1UXRqj7Lt1E",
+        },
+        "choosin-texas": {
+            "title": "Choosin' Texas",
+            "artist": "Ella Langley",
+            "youtube_url": "https://www.youtube.com/watch?v=1tMfXhSHLOc",
+        },
+        "pink-pony-club": {
+            "title": "Pink Pony Club",
+            "artist": "Chappell Roan",
+            "youtube_url": "https://www.youtube.com/watch?v=q64tlyemsHw",
+        },
+        "livin-on-a-prayer": {
+            "title": "Livin' on a Prayer",
+            "artist": "Bon Jovi",
+            "youtube_url": "https://www.youtube.com/watch?v=OP-Zcq5DlcI",
+        },
+    }
+
+    selected_song = practice_songs.get(request.GET.get("song"))
+    video_id = None
+    if selected_song:
+        video_id = HelperBL.get_youtube_video_id(selected_song["youtube_url"])
+
+    return render(
+        request,
+        "queue.html",
+        {
+            "practice_songs": practice_songs,
+            "selected_song": selected_song,
+            "video_id": video_id,
+        },
+    )
 
 
 def get_youtube_video_id(url):
