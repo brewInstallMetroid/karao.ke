@@ -16,6 +16,15 @@
         "what's next",
     ];
 
+    const songCommands = {
+        "sweet caroline": "sweet-caroline",
+        "country roads": "country-roads",
+        "a whole new world": "a-whole-new-world",
+        "choosing texas": "choosin-texas",
+        "pink pony club": "pink-pony-club",
+        "living on a prayer": "livin-on-a-prayer",
+    };
+
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
@@ -40,6 +49,7 @@
     recognition.onresult = (event) => {
         const spokenWords = event.results[0][0].transcript;
         const command = spokenWords.toLowerCase().trim().replace(/[.!?]+$/, "");
+        const songPhrase = Object.keys(songCommands).find((phrase) => command.includes(phrase));
 
         if (command === "recently played") {
             voiceStatus.textContent = "Opening Recently Played.";
@@ -50,6 +60,11 @@
         } else if (queueCommands.includes(command)) {
             voiceStatus.textContent = "Opening the queue.";
             queueLink.click();
+        } else if (songPhrase) {
+            voiceStatus.textContent = `Playing ${songPhrase}.`;
+            const url = new URL(queueLink.href, window.location.origin);
+            url.searchParams.set("song", songCommands[songPhrase]);
+            window.location.href = url.toString();
         } else {
             voiceStatus.style.cssText = "background-color: #ffffff;";
             voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, “Show Queue”, or “Recently Played”.`;
