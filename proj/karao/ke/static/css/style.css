@@ -76,6 +76,15 @@ body {
 .message.success { border-left: 4px solid #2e7d32; color: #205b24; }
 .footer { min-height: 35px; padding: 10px 12px; color: #000000; text-align: center; }
 .footer p { margin: 0; font-size: .85rem; }
+
+#voice-status {
+	position: fixed;
+	top: 10%;
+	right: 5%;
+	background-color: #8442f5;
+    border-radius: 8px;
+    padding: 6px;
+}
 @media (max-width: 600px) {
   .banner { align-items: flex-start; flex-direction: column; gap: 12px; }
   .top-nav { gap: 16px; }
@@ -83,3 +92,5 @@ body {
   .recent-song { align-items: flex-start; flex-wrap: wrap; }
   .section-heading { align-items: flex-start; flex-direction: column; }
 }
+
+
