@@ -19,3 +19,6 @@ __pycache__
 # Django
 *.log
 *.sqlite3
+
+# nvim lsp config(s)
+pyright*.json
