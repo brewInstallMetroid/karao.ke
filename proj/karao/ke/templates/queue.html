@@ -5,8 +5,40 @@
 <main class="page-content">
     <section class="panel" aria-labelledby="queue-heading">
         <h2 id="queue-heading">Your Karaoke Queue</h2>
-        <p class="empty-state">No tracks lined up yet.</p>
+        <p>Choose a song for the practice run.</p>
+
+        <ul>
+            {% for song_key, song in practice_songs.items %}
+                <li>
+                    <a href="{% url 'song_queue' %}?song={{ song_key }}"
+                       {% if selected_song == song %}aria-current="true"{% endif %}>
+                        {{ song.title }} by {{ song.artist }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
     </section>
+
+    {% if video_id %}
+        <section class="panel" aria-labelledby="selected-song-heading">
+            <h3 id="selected-song-heading">Selected song: {{ selected_song.title }}</h3>
+            <iframe
+                title="{{ selected_song.title }} karaoke video"
+                src="https://www.youtube.com/embed/{{ video_id }}"
+                width="640"
+                height="360"
+                style="width: 100%; max-width: 640px; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0;"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media"
+                allowfullscreen>
+            </iframe>
+            <p>
+                <a href="{{ selected_song.youtube_url }}" target="_blank" rel="noopener noreferrer">
+                    Open {{ selected_song.title }} on YouTube
+                </a>
+            </p>
+        </section>
+    {% endif %}
 </main>
 
 {% endblock %}
