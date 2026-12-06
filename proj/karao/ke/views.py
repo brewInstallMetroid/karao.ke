@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
+from urllib.parse import urlparse
 
 from karao.ke.bl.HelperBL import HelperBL
 
@@ -71,29 +72,6 @@ def song_queue(request):
     )
 
 
-def get_youtube_video_id(url):
-    """Return a YouTube video ID from common YouTube URL formats."""
-    try:
-        parsed = urlparse((url or "").strip())
-    except (AttributeError, ValueError):
-        return None
-    hlpr = HelperBL(request)
-
-    if not hlpr.userIsMobile:
-        return render(
-            request,
-            "hello/hello.html",
-            {"recent_songs": request.session.get(SESSION_KEY, [])},
-        )
-    else:
-        # TODO:: add genuine template for mobile devices
-        return render(
-            request,
-            "hello/hello.html",
-            {"recent_songs": request.session.get(SESSION_KEY, [])},
-        )
-
-
 @require_POST
 def record_recent_song(request):
     """Record a song after the voice-selection flow has selected and played it.
@@ -142,3 +120,35 @@ def clear_recent(request):
     request.session.pop(SESSION_KEY, None)
     messages.success(request, "Recently played songs have been cleared.")
     return redirect("home")
+
+
+'''
+DEPRECATED CODE
+
+(mobile routing)
+    hlpr = HelperBL(request)
+
+    if not hlpr.userIsMobile:
+        return render(
+            request,
+            "hello/hello.html",
+            {"recent_songs": request.session.get(SESSION_KEY, [])},
+        )
+    else:
+        # TODO:: add genuine template for mobile devices
+        return render(
+            request,
+            "hello/hello.html",
+            {"recent_songs": request.session.get(SESSION_KEY, [])},
+        )
+
+(moved to helper cls)
+def get_youtube_video_id(url):
+    """Return a YouTube video ID from common YouTube URL formats."""
+    try:
+        parsed = urlparse((url or "").strip())
+    except (AttributeError, ValueError):
+        return None
+'''
+
+

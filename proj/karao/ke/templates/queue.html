@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Queue | Karao.ke{% endblock %}
 {% block content %}
 
@@ -7,11 +8,16 @@
         <h2 id="queue-heading">Your Karaoke Queue</h2>
         <p>Choose a song for the practice run.</p>
 
-        <ul>
+        <ul id="song-list"
+            data-record-url="{% url 'record_recent_song' %}"
+            data-csrf-token="{{ csrf_token }}">
             {% for song_key, song in practice_songs.items %}
                 <li>
                     <a href="{% url 'song_queue' %}?song={{ song_key }}"
-                       {% if selected_song == song %}aria-current="true"{% endif %}>
+                        class="song-link"
+                        data-title="{{song.title}}"
+                        data-youtube-url="{{song.youtube_url}}"
+                        {% if selected_song == song %}aria-current="true"{% endif %}>
                         {{ song.title }} by {{ song.artist }}
                     </a>
                 </li>
@@ -40,5 +46,9 @@
         </section>
     {% endif %}
 </main>
-
+<!-- script migrated by chris, let me know if there are any questions. -->
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/queue.js' %}" defer>
+</script>
 {% endblock %}
