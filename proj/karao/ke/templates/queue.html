@@ -12,7 +12,8 @@
             data-record-url="{% url 'record_recent_song' %}"
             data-csrf-token="{{ csrf_token }}">
             {% for song_key, song in practice_songs.items %}
-                <li>
+               <li class="recent-song">
+					<span class="song-icon" aria-hidden="true">&#9835;</span>
                     <a href="{% url 'song_queue' %}?song={{ song_key }}"
                         class="song-link"
                         data-title="{{song.title}}"
