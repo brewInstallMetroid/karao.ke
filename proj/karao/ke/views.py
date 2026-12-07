@@ -20,6 +20,13 @@ def hello(request):
         {"recent_songs": request.session.get(SESSION_KEY, [])},
     )
 
+def home(request):
+    """Render the homepage with only the recently played section."""
+    return render(
+        request,
+        "home/home.html",
+    )
+
 
 def song_queue(request):
     """Show the practice songs and load the selected karaoke video."""

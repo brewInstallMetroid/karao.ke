@@ -14,6 +14,22 @@
         "up next",
         "what next",
         "what's next",
+        "show que",
+        "que",
+    ];
+
+    const homeCommands = [
+        "home", 
+        "go home", 
+        "home page", 
+        "homepage"
+    ];
+
+    const recentlyPlayedCommands = [
+        "recently played", 
+        "recent", 
+        "recents", 
+        "history"
     ];
 
     const songCommands = {
@@ -51,10 +67,10 @@
         const command = spokenWords.toLowerCase().trim().replace(/[.!?]+$/, "");
         const songPhrase = Object.keys(songCommands).find((phrase) => command.includes(phrase));
 
-        if (command === "recently played") {
+        if (recentlyPlayedCommands.includes(command)) {
             voiceStatus.textContent = "Opening Recently Played.";
             recentlyPlayedLink.click();
-        } else if (command === "home") {
+        } else if (homeCommands.includes(command)) {
             voiceStatus.textContent = "Going home.";
             homeLink.click();
         } else if (queueCommands.includes(command)) {
@@ -67,7 +83,7 @@
             window.location.href = url.toString();
         } else {
             voiceStatus.style.cssText = "background-color: #ffffff;";
-            voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, “Show Queue”, or “Recently Played”.`;
+            voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, "What's Next", or “Recently Played”.`;
         }
     };
 
