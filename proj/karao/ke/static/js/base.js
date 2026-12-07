@@ -32,6 +32,17 @@
         "history"
     ];
 
+    const clearRecentlyPlayedCommands = [
+        "clear recently played", 
+        "clear recent", 
+        "clear recents", 
+        "clear history",
+        "delete recently played", 
+        "delete recent", 
+        "delete recents", 
+        "delete history",
+    ];
+
     const songCommands = {
         "sweet caroline": "sweet-caroline",
         "country roads": "country-roads",
@@ -76,6 +87,11 @@
         } else if (queueCommands.includes(command)) {
             voiceStatus.textContent = "Opening the queue.";
             queueLink.click();
+        } else if (clearRecentlyPlayedCommands.includes(command)) {
+            window.location.href = '/hello/?autoClick=true';
+            voiceStatus.textContent = "Clearing Recently Played";
+            const clearForm = document.getElementById("clear-recent");
+            clearForm.submit();
         } else if (songPhrase) {
             voiceStatus.textContent = `Playing ${songPhrase}.`;
             const url = new URL(queueLink.href, window.location.origin);

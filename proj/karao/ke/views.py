@@ -126,7 +126,7 @@ def clear_recent(request):
     """Clear the recently played list for the current browser session."""
     request.session.pop(SESSION_KEY, None)
     messages.success(request, "Recently played songs have been cleared.")
-    return redirect("home")
+    return redirect("hello")
 
 
 '''

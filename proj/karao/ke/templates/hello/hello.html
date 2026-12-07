@@ -17,8 +17,8 @@
         <div class="section-heading">
             <h2 id="recent-heading">Recently Played</h2>
             {% if recent_songs %}
-            <form action="{% url 'clear_recent' %}" method="post" class="clear-form">
-                {% csrf_token %}<button type="submit" class="secondary-button">Clear history</button>
+            <form id = "clear-recent" action="{% url 'clear_recent' %}" method="post" class="clear-form">
+                {% csrf_token %}<button id = "clear-button" type="submit" class="secondary-button">Clear history</button>
             </form>
             {% endif %}
         </div>
