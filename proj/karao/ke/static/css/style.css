@@ -71,9 +71,10 @@ body {
 
 #voice-status {
 	position: fixed;
+	background-color: invisible;
 	top: 10%;
-	right: 5%;
-	background-color: #8442f5;
+    right: 0%;
+    margin: 0px clamp(20px, 60.85px, 64px);
     border-radius: 8px;
     padding: 6px;
 }
