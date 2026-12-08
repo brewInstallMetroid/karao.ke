@@ -4,7 +4,7 @@ from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.hello, name='home'),
+    path('', views.home, name='home'),
     path('hello/', views.hello, name='hello'),
     path('queue/', views.song_queue, name='song_queue'),
     path('recent/record/', views.record_recent_song, name='record_recent_song'),

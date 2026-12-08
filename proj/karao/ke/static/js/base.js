@@ -14,6 +14,33 @@
         "up next",
         "what next",
         "what's next",
+        "show que",
+        "que",
+    ];
+
+    const homeCommands = [
+        "home", 
+        "go home", 
+        "home page", 
+        "homepage"
+    ];
+
+    const recentlyPlayedCommands = [
+        "recently played", 
+        "recent", 
+        "recents", 
+        "history"
+    ];
+
+    const clearRecentlyPlayedCommands = [
+        "clear recently played", 
+        "clear recent", 
+        "clear recents", 
+        "clear history",
+        "delete recently played", 
+        "delete recent", 
+        "delete recents", 
+        "delete history",
     ];
 
     const songCommands = {
@@ -51,15 +78,20 @@
         const command = spokenWords.toLowerCase().trim().replace(/[.!?]+$/, "");
         const songPhrase = Object.keys(songCommands).find((phrase) => command.includes(phrase));
 
-        if (command === "recently played") {
+        if (recentlyPlayedCommands.includes(command)) {
             voiceStatus.textContent = "Opening Recently Played.";
             recentlyPlayedLink.click();
-        } else if (command === "home") {
+        } else if (homeCommands.includes(command)) {
             voiceStatus.textContent = "Going home.";
             homeLink.click();
         } else if (queueCommands.includes(command)) {
             voiceStatus.textContent = "Opening the queue.";
             queueLink.click();
+        } else if (clearRecentlyPlayedCommands.includes(command)) {
+            window.location.href = '/hello/?autoClick=true';
+            voiceStatus.textContent = "Clearing Recently Played";
+            const clearForm = document.getElementById("clear-recent");
+            clearForm.submit();
         } else if (songPhrase) {
             voiceStatus.textContent = `Playing ${songPhrase}.`;
             const url = new URL(queueLink.href, window.location.origin);
@@ -67,7 +99,7 @@
             window.location.href = url.toString();
         } else {
             voiceStatus.style.cssText = "background-color: #ffffff;";
-            voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, “Show Queue”, or “Recently Played”.`;
+            voiceStatus.textContent = `Heard “${spokenWords}”. Try saying “Home”, "What's Next", or “Recently Played”.`;
         }
     };
 
