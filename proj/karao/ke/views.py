@@ -20,6 +20,13 @@ def hello(request):
         {"recent_songs": request.session.get(SESSION_KEY, [])},
     )
 
+def home(request):
+    """Render the homepage with only the recently played section."""
+    return render(
+        request,
+        "home/home.html",
+    )
+
 
 def song_queue(request):
     """Show the practice songs and load the selected karaoke video."""
@@ -53,6 +60,26 @@ def song_queue(request):
             "title": "Livin' on a Prayer",
             "artist": "Bon Jovi",
             "youtube_url": "https://www.youtube.com/watch?v=OP-Zcq5DlcI",
+        },
+        "hello-i-love-you": {
+			"title": "Hello, I Love You",
+			"artist": "The Doors",
+			"youtube_url": "https://www.youtube.com/watch?v=aMMffVRrkoo",
+        },
+        "dynamite": {
+			"title": "Dynamite",
+			"artist": "Taio Cruz",
+			"youtube_url": "https://www.youtube.com/watch?v=f3W_voCxj6c",
+        },
+        "my-name-is-jonas": {
+			"title": "My Name is Jonas",
+			"artist": "Weezer",
+			"youtube_url": "https://www.youtube.com/watch?v=QGlkokcqb-U",
+        },
+        "purple-rain": {
+			"title": "Purple Rain",
+			"artist": "Prince",
+			"youtube_url": "https://www.youtube.com/watch?v=UYWfApIdFjg",
         },
     }
 
@@ -119,7 +146,7 @@ def clear_recent(request):
     """Clear the recently played list for the current browser session."""
     request.session.pop(SESSION_KEY, None)
     messages.success(request, "Recently played songs have been cleared.")
-    return redirect("home")
+    return redirect("hello")
 
 
 '''
