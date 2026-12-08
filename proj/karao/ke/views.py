@@ -61,6 +61,26 @@ def song_queue(request):
             "artist": "Bon Jovi",
             "youtube_url": "https://www.youtube.com/watch?v=OP-Zcq5DlcI",
         },
+        "hello-i-love-you": {
+			"title": "Hello, I Love You",
+			"artist": "The Doors",
+			"youtube_url": "https://www.youtube.com/watch?v=aMMffVRrkoo",
+        },
+        "dynamite": {
+			"title": "Dynamite",
+			"artist": "Taio Cruz",
+			"youtube_url": "https://www.youtube.com/watch?v=f3W_voCxj6c",
+        },
+        "my-name-is-jonas": {
+			"title": "My Name is Jonas",
+			"artist": "Weezer",
+			"youtube_url": "https://www.youtube.com/watch?v=QGlkokcqb-U",
+        },
+        "purple-rain": {
+			"title": "Purple Rain",
+			"artist": "Prince",
+			"youtube_url": "https://www.youtube.com/watch?v=UYWfApIdFjg",
+        },
     }
 
     selected_song = practice_songs.get(request.GET.get("song"))
